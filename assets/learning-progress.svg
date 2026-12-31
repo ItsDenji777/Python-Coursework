@@ -37,8 +37,8 @@
         </clipPath>
 
         <clipPath id="emptyClip">
-            <rect x="182.900" y="8"
-                width="334.100"
+            <rect x="188.040" y="8"
+                width="328.960"
                 height="36"/>
         </clipPath>
     </defs>
@@ -80,7 +80,7 @@
             font-weight="700"
             fill="#FFFFFF"
             filter="url(#textShadow)">
-            35%
+            36%
         </text>
 
     </g>
