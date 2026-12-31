@@ -1,9 +1,8 @@
-
 import json
 import urllib.request
 from pathlib import Path
 
-DATA_URL = "https://kasra-seydi.ir/data/techstack.json"
+DATA_URL = "https://denjios-api.denjisworkspace.workers.dev/techstack"
 OUTPUT = Path("assets/learning-progress.svg")
 
 def fetch_progress():
@@ -32,9 +31,6 @@ def fetch_progress():
         raise ValueError("Percentage must be between 0 and 100.")
 
     return percentage
-
-
-
 
 
 def generate_svg(percentage):
@@ -147,6 +143,7 @@ def generate_svg(percentage):
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(svg, encoding="utf-8")
+
 
 if __name__ == "__main__":
     progress = fetch_progress()
