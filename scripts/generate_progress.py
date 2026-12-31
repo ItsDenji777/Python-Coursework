@@ -1,9 +1,12 @@
 import json
+import re
 import urllib.request
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_URL = "https://denjios-api.denjisworkspace.workers.dev/techstack"
-OUTPUT = Path("assets/learning-progress.svg")
+OUTPUT = REPO_ROOT / "assets/learning-progress.svg"
+
 
 def fetch_progress():
     request = urllib.request.Request(
@@ -145,7 +148,34 @@ def generate_svg(percentage):
     OUTPUT.write_text(svg, encoding="utf-8")
 
 
+def find_readme():
+    for name in ("README.MD", "README.md"):
+        path = REPO_ROOT / name
+        if path.exists():
+            return path
+    raise FileNotFoundError("README.MD / README.md not found in repo root")
+
+def update_readme(percentage):
+    readme_path = find_readme()
+    text = readme_path.read_text(encoding="utf-8")
+    version = f"{percentage:g}"
+
+    new_text, count = re.subn(
+        r'(assets/learning-progress\.svg)(?:\?v=[^"\'\s>]*)?',
+        rf'\1?v={version}',
+        text,
+        count=1
+    )
+
+    if count == 0:
+        raise ValueError("learning-progress.svg reference not found in README.")
+
+    if new_text != text:
+        readme_path.write_text(new_text, encoding="utf-8")
+
+
 if __name__ == "__main__":
     progress = fetch_progress()
     generate_svg(progress)
+    update_readme(progress)
     print(f"Learning progress updated: {progress:g}%")
