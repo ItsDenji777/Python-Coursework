@@ -5,7 +5,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_URL = "https://denjios-api.denjisworkspace.workers.dev/techstack"
-OUTPUT = REPO_ROOT / "assets/learning-progress.svg"
+OUTPUT = REPO_ROOT / "assets" / "learning-progress.svg"
 
 
 def fetch_progress():
@@ -153,7 +153,8 @@ def find_readme():
         path = REPO_ROOT / name
         if path.exists():
             return path
-    raise FileNotFoundError("README.MD / README.md not found in repo root")
+    raise FileNotFoundError("README.MD or README.md not found in repo root.")
+
 
 def update_readme(percentage):
     readme_path = find_readme()
@@ -168,7 +169,9 @@ def update_readme(percentage):
     )
 
     if count == 0:
-        raise ValueError("learning-progress.svg reference not found in README.")
+        raise ValueError(
+            f"learning-progress.svg reference not found in {readme_path.name}."
+        )
 
     if new_text != text:
         readme_path.write_text(new_text, encoding="utf-8")

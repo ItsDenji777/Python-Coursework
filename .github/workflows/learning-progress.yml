@@ -30,7 +30,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add assets/learning-progress.svg README.MD README.md 2>/dev/null || true
+          git add assets/learning-progress.svg
+          if [ -f README.MD ]; then git add README.MD; fi
+          if [ -f README.md ]; then git add README.md; fi
+
+          git status --short
 
           if ! git diff --cached --quiet; then
             git commit -m "Update Python learning progress"
